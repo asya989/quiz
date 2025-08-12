@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f9f9fb;
+      border-radius: 8px;
+    }
+    h2 {
+      text-align: center;
+      color: #222;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    button {
+      display: block;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 0 auto;
+    }
+    button:hover {
+      background-color: #3e8e41;
+    }
+    #result {
+      margin-top: 30px;
+      font-size: 20px;
+      text-align: center;
+      font-weight: bold;
+      color: #007700;
+    }
+  </style>
+</head>
+<body>
+  <h2>Programming Course Quiz</h2>
+  <form id="quizForm">
+    <div class="question">
+      <p>1. Which language is primarily used for web development?</p>
+      <label><input type="radio" name="q1" value="Python" /> Python</label>
+      <label><input type="radio" name="q1" value="JavaScript" /> JavaScript</label>
+      <label><input type="radio" name="q1" value="C++" /> C++</label>
+    </div>
+
+    <div class="question">
+      <p>2. What does HTML stand for?</p>
+      <label><input type="radio" name="q2" value="Hyper Text Markup Language" /> Hyper Text Markup Language</label>
+      <label><input type="radio" name="q2" value="Home Tool Markup Language" /> Home Tool Markup Language</label>
+      <label><input type="radio" name="q2" value="Hyperlinks and Text Markup Language" /> Hyperlinks and Text Markup Language</label>
+    </div>
+
+    <div class="question">
+      <p>3. Which symbol is used to end a statement in JavaScript?</p>
+      <label><input type="radio" name="q3" value=";" /> ; (semicolon)</label>
+      <label><input type="radio" name="q3" value="." /> . (period)</label>
+      <label><input type="radio" name="q3" value=":" /> : (colon)</label>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    const correctAnswers = {
+      q1: "JavaScript",
+      q2: "Hyper Text Markup Language",
+      q3: ";",
+    };
+
+    document.getElementById('quizForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      let score = 0;
+      const totalQuestions = Object.keys(correctAnswers).length;
+
+      for (let q in correctAnswers) {
+        const selected = document.querySelector(input[name="${q}"]:checked);
+        if (selected && selected.value === correctAnswers[q]) {
+          score++;
+        }
+      }
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.textContent = You scored ${score} out of ${totalQuestions};
+    });
+  </script>
+</body>
+</html>
